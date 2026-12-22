@@ -13,7 +13,7 @@ env-debug-mcp = "env_debug_mcp.server:main"
 [dependency-groups]
 dev = [
     "pytest",
-    "ruff>=0.16.8,<0.17",
+    "ruff>=0.17.7,<0.18",
     "pyright",
     "pytest-timeout",
     "pytest-xdist",
@@ -22,6 +22,7 @@ dev = [
 ]
 
 [tool.ruff]
+required-version = ">=0.17.7"
 # Markdown is formatted by mdtablefix; with `preview`, ruff would also format
 # the Python blocks inside it and disagree with the document's own wrapping.
 extend-exclude = ["*.md", "*.mdc", "scripts/uv_gate.py"]
@@ -66,14 +67,14 @@ select = [
     "C90",
     "PLR",
     "modified-iterating-set",
-    "no-classmethod-decorator",
-    "no-staticmethod-decorator",
+    "non-decorator-classmethod",
+    "non-decorator-staticmethod",
     "too-many-locals",
     "too-many-boolean-expressions",
     "too-many-nested-blocks",
     "non-augmented-assignment",
     "literal-membership",
-    "no-self-use",
+    "unused-self",
     "unnecessary-lambda",
     "none-not-at-end-of-union",
     "class-with-mixed-type-vars",
@@ -82,13 +83,13 @@ select = [
     "property-without-return",
 ]
 extend-ignore = [
-    "incorrect-blank-line-before-class",  # Conflicts with D211; prefer enforcing no blank line before class docstring.
-    "multi-line-summary-second-line",  # Conflicts with D212; keep summary on the first line.
+    "incorrect-blank-line-before-class-docstring",  # Conflicts with D211; prefer enforcing no blank line before class docstring.
+    "multiline-docstring-summary-on-first-line",  # Conflicts with D212; keep summary on the first line.
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"**/test_*.py" = ["assert", "hardcoded-password-string", "too-many-arguments", "magic-value-comparison", "no-self-use"]
-"tests/steps/*.py" = ["assert", "too-many-arguments", "magic-value-comparison"]
+"**/test_*.py" = ["assert", "hardcoded-password-string", "too-many-parameters", "magic-value-comparison", "unused-self"]
+"tests/steps/*.py" = ["assert", "too-many-parameters", "magic-value-comparison"]
 
 [tool.ruff.lint.flake8-import-conventions]
 # Declare the banned `from` imports.

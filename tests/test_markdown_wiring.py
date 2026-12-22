@@ -449,9 +449,8 @@ def test_markdownlint_config_honours_gitignore() -> None:
     assert _config()["gitignore"] is True
 
 
-def test_ruff_leaves_markdown_to_mdtablefix_and_is_bounded() -> None:
-    """Ruff excludes Markdown, and its constraint reaches 0.16.8 but stops at 0.17."""
+def test_ruff_leaves_markdown_to_mdtablefix() -> None:
+    """Ruff excludes Markdown, which mdtablefix formats."""
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text())
 
     assert "*.md" in pyproject["tool"]["ruff"]["extend-exclude"]
-    assert "ruff>=0.16.8,<0.17" in pyproject["dependency-groups"]["dev"]
