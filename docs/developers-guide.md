@@ -60,10 +60,11 @@ from a CI shell step, so it takes the `npx` path.
 ## Python formatting and linting
 
 `make check-fmt` also runs `ruff format --check`, and `make lint` runs
-`ruff check`. Ruff is a development dependency bounded to `>=0.16.8,<0.17`,
-because 0.16 reads rule names rather than codes in `pyproject.toml`'s `lint`
-tables. Markdown is excluded from Ruff (`extend-exclude`), since mdtablefix
-owns its formatting.
+`ruff check`. Ruff is a development dependency bounded to `>=0.17.7,<0.18`,
+because `pyproject.toml`'s `lint` tables use rule names that first work in
+0.17.7. `required-version` makes an older Ruff on `PATH` stop with an error
+instead of skipping the rules it does not know. Markdown is excluded from Ruff
+(`extend-exclude`), since mdtablefix owns its formatting.
 
 ## Running uv through the helper
 
