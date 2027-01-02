@@ -138,5 +138,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.mutmut]
+# It runs the formatting gate over the tree, which mutmut's copy changes.
+pytest_add_cli_args = ["--deselect=tests/test_markdown_wiring.py::test_check_fmt_refuses_an_unformatted_eligible_file"]
 source_paths = ["env_debug_mcp/"]
 pytest_add_cli_args_test_selection = ["tests/"]
