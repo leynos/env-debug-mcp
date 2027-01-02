@@ -137,3 +137,6 @@ package = true
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.mutmut]
+source_paths = ["env_debug_mcp/"]
+pytest_add_cli_args_test_selection = ["tests/"]
